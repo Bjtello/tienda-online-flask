@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ producto.nombre }} — Tienda Online{% endblock %}
+
+{% block content %}
+    <div class="mb-4">
+        <a href="{{ url_for('inicio') }}" class="btn btn-outline-secondary rounded-pill px-4">← Volver al catálogo</a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                
+                <div class="bg-light text-center p-4 border-bottom">
+                    <img src="{{ url_for('static', filename='uploads/' ~ producto.imagen) }}" 
+                         class="img-fluid rounded-3 shadow-sm" 
+                         alt="{{ producto.nombre }}" 
+                         style="max-height: 350px; object-fit: cover;">
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    
+                    <div class="mb-3">
+                        {% if producto.tipo == 'fisico' %}
+                            <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-1.5 rounded-pill fs-6">📦 Físico</span>
+                        {% elif producto.tipo == 'digital' %}
+                            <span class="badge bg-success bg-opacity-10 text-success px-3 py-1.5 rounded-pill fs-6">💾 Digital</span>
+                        {% else %}
+                            <span class="badge bg-warning bg-opacity-10 text-warning px-3 py-1.5 rounded-pill fs-6">🍓 Perecible</span>
+                        {% endif %}
+                    </div>
+
+                    <h1 class="fw-bold text-dark mb-2">{{ producto.nombre }}</h1>
+                    <p class="text-muted mb-4">Código: <span class="font-monospace text-dark">{{ producto.codigo }}</span></p>
+                    
+                    <div class="d-flex align-items-center justify-content-between bg-light p-3 rounded-3 mb-4">
+                        <div>
+                            <span class="text-muted d-block small">Precio final</span>
+                            <span class="fs-3 fw-black text-primary">${{ "%.2f"|format(producto.precio_final()) }}</span>
+                        </div>
+                        <div class="text-end">
+                            <span class="text-muted d-block small">Stock disponible</span>
+                            <span class="fs-5 fw-bold text-dark">{{ producto.stock }} unidades</span>
+                        </div>
+                    </div>
+
+                    <div class="border-top pt-4">
+                        <h5 class="fw-bold text-dark mb-3">📋 Información Adicional</h5>
+                        {% if producto.tipo == "fisico" %}
+                            <p class="mb-1"><strong>Peso:</strong> {{ producto.peso_kg }} kg</p>
+                            <p class="mb-0"><strong>Costo de envío por kg:</strong> ${{ producto.costo_envio_por_kg }}</p>
+                        {% elif producto.tipo == "digital" %}
+                            <p class="mb-0"><strong>Tipo de licencia:</strong> <span class="text-capitalize">{{ producto.licencia }}</span></p>
+                        {% elif producto.tipo == "perecible" %}
+                            <p class="mb-0"><strong>Días para vencer:</strong> {{ producto.dias_para_vencer }} días</p>
+                        {% endif %}
+                    </div>
+                    
+                    {% if session.get('usuario_rol') == 'cliente' %}
+                    <form action="{{ url_for('agregar_carrito', producto_id=producto.id) }}" method="POST" class="mt-4">
+                        <button type="submit" class="btn btn-success rounded-pill px-4 py-2 w-100 fw-semibold"> Agregar al carrito</button>
+                    </form>
+                    {% endif %}
+                    
+                    {% if session.get('usuario_rol') == 'admin' %}
+                    <div class="border-top mt-4 pt-4 d-flex gap-2 justify-content-end">
+                        <a href="{{ url_for('editar_producto', producto_id=producto.id) }}"
+                           class="btn btn-outline-primary rounded-pill px-4">
+                            ✏️ Editar producto
+                        </a>
+                        <form action="{{ url_for('eliminar_producto', producto_id=producto.id) }}"
+                              method="POST"
+                              onsubmit="return confirm('¿Seguro que quieres eliminar o desactivar este producto?');">
+                            <button type="submit" class="btn btn-outline-danger rounded-pill px-4">
+                                🗑️ Desactivar
+                            </button>
+                        </form>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block titulo %}Nuevo Producto Físico{% endblock %}
+
+{% block content %}
+    <div class="mb-4">
+        <a href="{{ url_for('inicio') }}" class="btn btn-outline-secondary rounded-pill px-4">← Volver al catálogo</a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5">
+                <h2 class="fw-bold text-dark mb-4">📦 Nuevo Producto Físico</h2>
+
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Código</label>
+                        <input type="text" class="form-control rounded-3" name="codigo" placeholder="Ej: FIS001" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Nombre</label>
+                        <input type="text" class="form-control rounded-3" name="nombre" placeholder="Ej: Audífonos Bluetooth" required>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">Precio base ($)</label>
+                            <input type="number" step="0.01" class="form-control rounded-3" name="precio_base" placeholder="0.00" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">Stock inicial</label>
+                            <input type="number" class="form-control rounded-3" name="stock" placeholder="0" required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">Peso (kg)</label>
+                            <input type="number" step="0.01" class="form-control rounded-3" name="peso_kg" placeholder="0.0" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">Costo de envío por kg ($)</label>
+                            <input type="number" step="0.01" class="form-control rounded-3" name="costo_envio_por_kg" placeholder="0.00" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="imagen" class="form-label fw-semibold">Imagen del producto</label>
+                        <input type="file" class="form-control rounded-3" id="imagen" name="imagen" accept="image/*">
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary rounded-pill py-2 fw-semibold">Crear producto</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}
