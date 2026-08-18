@@ -1,16 +1,16 @@
 # 🛒 Tienda Online (Flask + PostgreSQL)
 
-Proyecto integral de desarrollo web desarrollado para la Pontificia Universidad Católica del Ecuador (PUCE), abarcando desde la gestión de modelos con herencia POO, bases de datos relacionales, control de acceso por roles, hasta un carrito de compras interactivo y gestión de archivos multimedia[cite: 1].
+Proyecto integral de desarrollo web desarrollado para la Pontificia Universidad Católica del Ecuador (PUCE), abarcando desde la gestión de modelos con herencia POO, bases de datos relacionales, control de acceso por roles, hasta un carrito de compras interactivo y gestión de archivos multimedia.
 
 ---
 
 ## 🚀 Características principales
 
-* **Arquitectura MVC con Flask y SQLAlchemy:** Modelos polimórficos para productos Físicos, Digitales y Perecibles[cite: 1].
-* **Gestión de Roles y Permisos:** Rutas protegidas mediante decoradores personalizados (`login_requerido`, `rol_requerido`) para diferenciar entre administradores y clientes[cite: 1].
-* **Subida de Imágenes:** Soporte para cargar y almacenar imágenes personalizadas de productos con validación segura de archivos (`secure_filename`)[cite: 1].
-* **Carrito de Compras:** Gestión completa de ítems y cálculo de subtotales utilizando la sesión del navegador[cite: 1].
-* **Diseño Responsivo:** Interfaz moderna y adaptada a dispositivos móviles utilizando Bootstrap 5[cite: 1].
+* **Arquitectura MVC con Flask y SQLAlchemy:** Modelos polimórficos para productos Físicos, Digitales y Perecibles.
+* **Gestión de Roles y Permisos:** Rutas protegidas mediante decoradores personalizados (`login_requerido`, `rol_requerido`) para diferenciar entre administradores y clientes.
+* **Subida de Imágenes:** Soporte para cargar y almacenar imágenes personalizadas de productos con validación segura de archivos (`secure_filename`).
+* **Carrito de Compras:** Gestión completa de ítems y cálculo de subtotales utilizando la sesión del navegador.
+* **Diseño Responsivo:** Interfaz moderna y adaptada a dispositivos móviles utilizando Bootstrap 5.
 
 ---
 
